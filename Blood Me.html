@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blood Me</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1615461066159-fea0960485d5?w=900&auto=format&fit=crop&q=80" data-resource-id="heroImg" />
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f9fafb; }
+body.lang-en { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+body.lang-ar { font-family: 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif; }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #f1f1f1; } ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes toastIn { from { opacity:0; transform:translateX(100%); } to { opacity:1; transform:translateX(0); } }
+@keyframes spin { to { transform:rotate(360deg); } }
+.fade-in { animation: fadeIn 0.3s ease; }
+.slide-down { animation: slideDown 0.2s ease; }
+.toast-in { animation: toastIn 0.3s ease; }
+.spin { animation: spin 1s linear infinite; }
+input[type=range] { accent-color: #16a34a; }
+input[type=checkbox] { accent-color: #16a34a; }
+
+/* ── Dark Mode ─────────────────────────────────────────── */
+html.dark body { background: #0f172a; color: #f1f5f9; }
+html.dark .bg-gray-50 { background-color: #0f172a !important; }
+html.dark .bg-white  { background-color: #1e293b !important; }
+html.dark .bg-gray-100 { background-color: #1e293b !important; }
+html.dark .bg-gray-200 { background-color: #334155 !important; }
+html.dark .text-gray-900 { color: #f1f5f9 !important; }
+html.dark .text-gray-800 { color: #e2e8f0 !important; }
+html.dark .text-gray-700 { color: #cbd5e1 !important; }
+html.dark .text-gray-600 { color: #94a3b8 !important; }
+html.dark .text-gray-500 { color: #64748b !important; }
+html.dark .text-gray-400 { color: #475569 !important; }
+html.dark .border-gray-200 { border-color: #334155 !important; }
+html.dark .border-gray-100 { border-color: #1e293b !important; }
+html.dark .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.4) !important; }
+html.dark .hover\:bg-gray-50:hover { background-color: #263245 !important; }
+html.dark .hover\:bg-gray-100:hover { background-color: #263245 !important; }
+html.dark .hover\:bg-gray-200:hover { background-color: #334155 !important; }
+
+/* header */
+html.dark header { background-color: #1e293b !important; border-color: #334155 !important; }
+html.dark header .bg-gradient-to-r { background: linear-gradient(to right, #1e293b, #263245) !important; }
+html.dark .bg-amber-50 { background-color: #1e293b !important; }
+html.dark .border-amber-200 { border-color: #92400e !important; }
+html.dark .text-amber-900 { color: #fcd34d !important; }
+
+/* cards / panels */
+html.dark .bg-gradient-to-br.from-purple-50 { background: linear-gradient(to bottom right, #1e1b4b, #1e293b) !important; }
+html.dark .border-purple-200 { border-color: #4c1d95 !important; }
+html.dark .bg-blue-50 { background-color: #172554 !important; }
+html.dark .border-blue-200 { border-color: #1e40af !important; }
+html.dark .text-blue-800 { color: #93c5fd !important; }
+html.dark .text-blue-900 { color: #bfdbfe !important; }
+
+/* inputs */
+html.dark input, html.dark select, html.dark textarea {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+html.dark input::placeholder { color: #475569 !important; }
+
+/* search icon bg */
+html.dark .from-red-50 { --tw-gradient-from: #1e293b; }
+
+/* hero section */
+html.dark .from-red-50.via-pink-50.to-white { background: linear-gradient(to bottom right, #1e293b, #1e293b, #0f172a) !important; }
+html.dark .bg-red-100 { background-color: #450a0a !important; }
+html.dark .bg-pink-100 { background-color: #500724 !important; }
+
+/* footer */
+html.dark footer { background-color: #1e293b !important; border-color: #334155 !important; }
+
+/* nav active state */
+html.dark .bg-red-50 { background-color: #3b0a0a !important; }
+
+/* modal */
+html.dark .bg-black\/50 { background-color: rgba(0,0,0,0.7) !important; }
+html.dark .rounded-t-2xl { background-color: #1e293b !important; }
+
+/* green/emerald badges */
+html.dark .bg-green-100 { background-color: #14532d !important; }
+html.dark .text-green-700 { color: #86efac !important; }
+html.dark .bg-emerald-50 { background-color: #022c22 !important; }
+html.dark .border-emerald-200 { border-color: #065f46 !important; }
+html.dark .text-emerald-700 { color: #6ee7b7 !important; }
+html.dark .text-emerald-900 { color: #d1fae5 !important; }
+
+/* red badges */
+html.dark .bg-red-50 { background-color: #3b0a0a !important; }
+html.dark .border-red-200 { border-color: #991b1b !important; }
+html.dark .text-red-700 { color: #fca5a5 !important; }
+
+/* toast override */
+html.dark .text-gray-900 { color: #f1f5f9 !important; }
+/* Bolder text in Arabic mode */
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4,
+[dir="rtl"] .text-3xl, [dir="rtl"] .text-4xl, [dir="rtl"] .text-6xl,
+[dir="rtl"] .text-xl, [dir="rtl"] .text-2xl { font-weight: 700 !important; }
+[dir="rtl"] header nav button,
+[dir="rtl"] header span.text-xl,
+[dir="rtl"] header .text-sm { font-weight: 600 !important; }
+</style>
+</head>
+<body class="lang-en">
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useCallback } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "primaryColor": "red",
+  "accentColor": "pink",
+  "darkMode": false,
+  "compactNav": false
+}/*EDITMODE-END*/;
+
+// ── Translations ───────────────────────────────────────────────────────────
+const T = {
+  en: {
+    appName: 'Blood Me',
+    nav: { home:'Home', centers:'Find Centers', donors:'Find Donors', dashboard:'Dashboard', achievements:'Achievements', login:'Login' },
+    pts: 'pts',
+    hero: {
+      badge: 'Be a hero, donate blood today',
+      h1a: 'Save Lives with',
+      h1b: 'Every Drop',
+      p: 'Join Blood Me and become part of a community dedicated to saving lives. Find nearby donation centers, book appointments seamlessly, and track your impact.',
+      registerDonor: 'Register as Donor',
+      btnCenters: 'Find Donation Centers',
+      btnDonors: 'Find Donors',
+      stats: ['Lives Saved','Donation Centers','Monthly Donations','Active Donors'],
+      floatTitle: '1 Donation',
+      floatSub: 'Can save 3 lives',
+      banners: [
+        { label:'Urgent Need', desc:'O- and AB+ blood types critically needed nationwide' },
+        { label:'Quick & Easy', desc:'Donation takes only 30–45 minutes of your time' },
+        { label:'Earn Rewards', desc:'Collect points and badges for every donation' },
+      ],
+    },
+    booking: {
+      title: 'Book Appointment',
+      personalInfo: 'Personal Information',
+      appointmentDetails: 'Appointment Details',
+      fullName: 'Full Name',
+      bloodType: 'Blood Type',
+      selectBloodType: 'Select blood type',
+      phone: 'Phone',
+      email: 'Email',
+      date: 'Date',
+      time: 'Time',
+      selectTime: 'Select time',
+      beforeDonate: 'Before you donate:',
+      tips: ["Get a good night's sleep","Eat a healthy meal beforehand","Drink plenty of water","Bring a valid ID"],
+      cancel: 'Cancel',
+      confirm: 'Confirm Booking',
+    },
+    centers: {
+      title: 'Find Donation Centers',
+      sub: 'Discover blood donation centers near you and book your appointment',
+      searchPlaceholder: 'Search by name, address, or city...',
+      allCities: 'All Cities',
+      showing: (n) => `Showing ${n} ${n===1?'center':'centers'}`,
+      accepting: 'Accepting',
+      urgentNeed: 'Urgent need:',
+      bookBtn: 'Book Appointment',
+      noResults: 'No centers found matching your search.',
+      mi: 'mi',
+    },
+    donors: {
+      badge: 'Find donors near you',
+      title: 'Search Donors',
+      sub: 'Filter by area and blood group to find matching donors.',
+      goToCenters: 'Find Donation Centers',
+      cityLabel: 'City or Name',
+      cityPlaceholder: 'e.g. New York, Brooklyn',
+      nearMe: 'Near Me',
+      myLocation: 'My Location',
+      bloodGroupLabel: 'Blood Group',
+      anyBlood: 'Any',
+      distanceLabel: (n) => `Within ${n} km`,
+      onlyAvailable: 'Only available donors',
+      reset: 'Reset',
+      found: (n) => `${n} donor${n!==1?'s':''} found`,
+      available: 'Available',
+      unavailable: 'Unavailable',
+      lastDonation: 'Last:',
+      requestBtn: 'Request Donation',
+      noResults: 'No donors match your filters.',
+      registerBtn: 'Register as Donor',
+      registerTitle: 'Become a Donor',
+      registerSub: 'Join our community and help save lives in Morocco',
+      regName: 'Full Name',
+      regPhone: 'Phone Number',
+      regCity: 'City',
+      regCityPlaceholder: 'e.g. Casablanca, Rabat...',
+      regBlood: 'Blood Type',
+      regAvail: 'I am currently available to donate',
+      regSubmit: 'Register Now',
+      regSuccess: 'You are now registered as a donor!',
+      regSuccessDesc: 'Your profile is visible to people in need.',
+      regAlready: 'Already registered!',
+      regBadge: 'New Donor',
+      toastRequest: (name) => `Requested from ${name}`,
+      toastRequestDesc: (name) => `We'll notify ${name} shortly`,
+      locationSuccess: 'Location detected',
+      locationSuccessDesc: 'Showing nearby donors',
+      locationError: 'Location unavailable',
+    },
+    dashboard: {
+      welcome: 'Welcome back, Bader Eddien ! 👋',
+      sub: "Here's your donation journey so far",
+      donations: 'Donations',
+      livesImpact: (n) => `Helped save up to ${n} lives! 🎉`,
+      points: 'Points',
+      level: 'Level',
+      ptsToNext: (n) => `${n} pts to next level`,
+      dayStreak: 'Day Streak',
+      keepUp: 'Keep it up! 🔥',
+      startStreak: 'Start your streak!',
+      bloodType: 'Blood Type',
+      universalDonor: 'Universal donor status',
+      upcomingTitle: 'Upcoming Appointments',
+      noUpcoming: 'No upcoming appointments',
+      recentTitle: 'Recent Donations',
+      achievTitle: 'Achievement Showcase',
+      achievSub: 'Keep donating to unlock more badges!',
+      viewAll: 'View All',
+      nextEligible: 'Next Donation Eligible',
+      nextEligibleSub: (d) => `You can donate again on ${d}`,
+      at: 'at',
+      ptsSuffix: '+100 pts',
+      badgeNames: ['First Drop','Regular Hero','On Fire','Diamond Donor','Life Saver','Legend'],
+    },
+    achievements: {
+      title: 'Achievements',
+      sub: 'Track your progress and unlock badges',
+      unlocked: (n,t) => `${n} / ${t} Unlocked`,
+      complete: (p) => `${p}% Complete`,
+      progress: 'Progress',
+      catNames: ['Donations','Streaks','Points','Special'],
+      items: [
+        {name:'First Drop', desc:'Complete your first donation'},
+        {name:'Helping Hand', desc:'Donate 3 times'},
+        {name:'Regular Hero', desc:'Complete 5 donations'},
+        {name:'Diamond Donor', desc:'Donate 10 times'},
+        {name:'Life Saver', desc:'Complete 20 donations'},
+        {name:'Legend', desc:'Reach 50 donations'},
+        {name:'On Fire', desc:'7-day streak'},
+        {name:'Unstoppable', desc:'30-day streak'},
+        {name:'Streak Legend', desc:'100-day streak'},
+        {name:'Point Collector', desc:'Earn 1,000 points'},
+        {name:'Point Master', desc:'Earn 5,000 points'},
+        {name:'Early Bird', desc:'Book before 9 AM'},
+        {name:'Community Hero', desc:'Visit 3 different centers'},
+      ],
+    },
+    auth: {
+      title: 'Sign in or Sign up',
+      sub: 'Magic link or Google',
+      emailLabel: 'Email address',
+      emailPlaceholder: 'you@example.com',
+      sendLink: 'Send Magic Link',
+      googleBtn: 'Continue with Google',
+      signedIn: 'Signed in with Google ✓',
+      terms: 'By continuing you agree to our terms and privacy policy.',
+      toastNoEmail: 'Please enter your email',
+      toastLinkSent: 'Magic link sent!',
+      toastLinkDesc: (e) => `Check ${e} for your link`,
+      toastGoogleSuccess: 'Signed in with Google',
+    },
+    footer: {
+      tagline: 'Connecting donors with donation centers to save lives, one drop at a time.',
+      quickLinks: 'Quick Links',
+      resources: 'Resources',
+      resourceItems: ['About Blood Donation','Eligibility','FAQs','Contact Us'],
+      emergency: 'Emergency',
+      emergencySub: 'Need blood urgently?',
+      callBtn: 'Call Emergency',
+      navLabels: { home:'Home', donors:'Find Donors', dashboard:'Dashboard', achievements:'Achievements' },
+      copy: '© 2026 Blood Me. All rights reserved.',
+    },
+  },
+  ar: {
+    appName: 'Blood Me',
+    nav: { home:'الرئيسية', centers:'مراكز التبرع', donors:'البحث عن متبرعين', dashboard:'لوحة التحكم', achievements:'الإنجازات', login:'تسجيل الدخول' },
+    pts: 'نقطة',
+    hero: {
+      badge: 'كن بطلاً، تبرع بدمك اليوم',
+      h1a: 'أنقذ الأرواح بـ',
+      h1b: 'كل قطرة',
+      p: 'انضم إلى Blood Me وكن جزءاً من مجتمع مكرّس لإنقاذ الأرواح. ابحث عن مراكز التبرع القريبة منك، احجز مواعيدك بسهولة، وتابع تأثيرك.',
+      registerDonor: 'سجّل كمتبرع',
+      btnCenters: 'ابحث عن مراكز التبرع',
+      btnDonors: 'ابحث عن متبرعين',
+      stats: ['حياة أُنقذت','مركز تبرع','تبرع شهري','متبرع نشط'],
+      floatTitle: 'تبرع واحد',
+      floatSub: 'ينقذ 3 أرواح',
+      banners: [
+        { label:'حاجة عاجلة', desc:'فصائل الدم O- وAB+ مطلوبة بشكل عاجل' },
+        { label:'سريع وسهل', desc:'التبرع يستغرق 30-45 دقيقة فقط من وقتك' },
+        { label:'اكسب مكافآت', desc:'اجمع النقاط والشارات مع كل تبرع' },
+      ],
+    },
+    booking: {
+      title: 'حجز موعد',
+      personalInfo: 'المعلومات الشخصية',
+      appointmentDetails: 'تفاصيل الموعد',
+      fullName: 'الاسم الكامل',
+      bloodType: 'فصيلة الدم',
+      selectBloodType: 'اختر فصيلة الدم',
+      phone: 'رقم الهاتف',
+      email: 'البريد الإلكتروني',
+      date: 'التاريخ',
+      time: 'الوقت',
+      selectTime: 'اختر الوقت',
+      beforeDonate: 'قبل التبرع:',
+      tips: ['احصل على قسط جيد من النوم','تناول وجبة صحية قبل التبرع','اشرب كمية كافية من الماء','أحضر بطاقة هوية سارية'],
+      cancel: 'إلغاء',
+      confirm: 'تأكيد الحجز',
+    },
+    centers: {
+      title: 'ابحث عن مراكز التبرع',
+      sub: 'اكتشف مراكز التبرع بالدم القريبة منك واحجز موعدك',
+      searchPlaceholder: 'ابحث بالاسم أو العنوان أو المدينة...',
+      allCities: 'كل المدن',
+      showing: (n) => `عرض ${n} ${n===1?'مركز':'مراكز'}`,
+      accepting: 'يقبل',
+      urgentNeed: 'حاجة عاجلة:',
+      bookBtn: 'احجز موعداً',
+      noResults: 'لا توجد مراكز تطابق بحثك.',
+      mi: 'ميل',
+    },
+    donors: {
+      badge: 'ابحث عن متبرعين قريبين منك',
+      title: 'البحث عن متبرعين',
+      sub: 'صفّ حسب المنطقة وفصيلة الدم للعثور على متبرعين مناسبين.',
+      goToCenters: 'ابحث عن مراكز التبرع',
+      cityLabel: 'المدينة أو الاسم',
+      cityPlaceholder: 'مثال: نيويورك، بروكلين',
+      nearMe: 'قريب مني',
+      myLocation: 'موقعي',
+      bloodGroupLabel: 'فصيلة الدم',
+      anyBlood: 'الكل',
+      distanceLabel: (n) => `في نطاق ${n} كم`,
+      onlyAvailable: 'المتبرعون المتاحون فقط',
+      reset: 'إعادة ضبط',
+      found: (n) => `تم إيجاد ${n} متبرع`,
+      available: 'متاح',
+      unavailable: 'غير متاح',
+      lastDonation: 'آخر تبرع:',
+      requestBtn: 'طلب تبرع',
+      noResults: 'لا يوجد متبرعون يطابقون الفلتر.',
+      registerBtn: 'سجّل كمتبرع',
+      registerTitle: 'كن متبرعاً',
+      registerSub: 'انضم إلى مجتمعنا وساعد في إنقاذ الأرواح في المغرب',
+      regName: 'الاسم الكامل',
+      regPhone: 'رقم الهاتف',
+      regCity: 'المدينة',
+      regCityPlaceholder: 'مثال: الدار البيضاء، الرباط...',
+      regBlood: 'فصيلة الدم',
+      regAvail: 'أنا متاح حالياً للتبرع',
+      regSubmit: 'سجّل الآن',
+      regSuccess: 'تم تسجيلك كمتبرع بنجاح!',
+      regSuccessDesc: 'ملفك الشخصي مرئي للأشخاص المحتاجين.',
+      regAlready: 'أنت مسجل بالفعل!',
+      regBadge: 'متبرع جديد',
+      toastRequest: (name) => `تم الطلب من ${name}`,
+      toastRequestDesc: (name) => `سنُعلم ${name} قريباً`,
+      locationSuccess: 'تم تحديد الموقع',
+      locationSuccessDesc: 'عرض المتبرعين القريبين',
+      locationError: 'تعذّر تحديد الموقع',
+    },
+    dashboard: {
+      welcome: '!مرحباً بعودتك، بدر الدين 👋',
+      sub: 'إليك رحلتك في التبرع حتى الآن',
+      donations: 'تبرع',
+      livesImpact: (n) => `ساعدت في إنقاذ ${n} أرواح! 🎉`,
+      points: 'نقطة',
+      level: 'المستوى',
+      ptsToNext: (n) => `${n} نقطة للمستوى التالي`,
+      dayStreak: 'يوم متتالي',
+      keepUp: '!أكمل المسيرة 🔥',
+      startStreak: '!ابدأ سلسلتك اليوم',
+      bloodType: 'فصيلة الدم',
+      universalDonor: 'متبرع شامل',
+      upcomingTitle: 'المواعيد القادمة',
+      noUpcoming: 'لا توجد مواعيد قادمة',
+      recentTitle: 'آخر التبرعات',
+      achievTitle: 'عرض الإنجازات',
+      achievSub: 'استمر في التبرع لفتح المزيد من الشارات!',
+      viewAll: 'عرض الكل',
+      nextEligible: 'موعد التبرع القادم',
+      nextEligibleSub: (d) => `يمكنك التبرع مجدداً في ${d}`,
+      at: 'في',
+      ptsSuffix: '+100 نقطة',
+      badgeNames: ['أول قطرة','بطل منتظم','متقد','متبرع ماسي','منقذ أرواح','أسطورة'],
+    },
+    achievements: {
+      title: 'الإنجازات',
+      sub: 'تابع تقدمك وافتح الشارات',
+      unlocked: (n,t) => `${n} / ${t} مفتوح`,
+      complete: (p) => `${p}% مكتمل`,
+      progress: 'التقدم',
+      catNames: ['التبرعات','السلاسل','النقاط','خاص'],
+      items: [
+        {name:'أول قطرة', desc:'أتمم أول تبرع بالدم'},
+        {name:'يد مساعدة', desc:'تبرع 3 مرات'},
+        {name:'بطل منتظم', desc:'أتمم 5 تبرعات'},
+        {name:'متبرع ماسي', desc:'تبرع 10 مرات'},
+        {name:'منقذ أرواح', desc:'أتمم 20 تبرعاً'},
+        {name:'أسطورة', desc:'بلّغ 50 تبرعاً'},
+        {name:'متقد', desc:'7 أيام متتالية'},
+        {name:'لا يُوقف', desc:'30 يوماً متتالياً'},
+        {name:'أسطورة السلاسل', desc:'100 يوم متتالي'},
+        {name:'جامع النقاط', desc:'اكسب 1,000 نقطة'},
+        {name:'سيد النقاط', desc:'اكسب 5,000 نقطة'},
+        {name:'الطائر الباكر', desc:'احجز قبل الساعة 9 صباحاً'},
+        {name:'بطل المجتمع', desc:'زُر 3 مراكز مختلفة'},
+      ],
+    },
+    auth: {
+      title: 'تسجيل الدخول أو إنشاء حساب',
+      sub: 'رابط سحري أو Google',
+      emailLabel: 'البريد الإلكتروني',
+      emailPlaceholder: 'you@example.com',
+      sendLink: 'إرسال الرابط السحري',
+      googleBtn: 'المتابعة عبر Google',
+      signedIn: 'تم تسجيل الدخول عبر Google ✓',
+      terms: 'بالمتابعة أنت توافق على شروطنا وسياسة الخصوصية.',
+      toastNoEmail: 'أدخل بريدك الإلكتروني',
+      toastLinkSent: 'تم إرسال الرابط السحري!',
+      toastLinkDesc: (e) => `تحقق من ${e}`,
+      toastGoogleSuccess: 'تم تسجيل الدخول بنجاح',
+    },
+    footer: {
+      tagline: 'نربط المتبرعين بمراكز التبرع لإنقاذ الأرواح، قطرة قطرة.',
+      quickLinks: 'روابط سريعة',
+      resources: 'موارد',
+      resourceItems: ['عن التبرع بالدم','شروط الأهلية','أسئلة شائعة','اتصل بنا'],
+      emergency: 'طوارئ',
+      emergencySub: 'تحتاج دماً بشكل عاجل؟',
+      callBtn: 'اتصل بالطوارئ',
+      navLabels: { home:'الرئيسية', donors:'البحث عن متبرعين', dashboard:'لوحة التحكم', achievements:'الإنجازات' },
+      copy: '.© 2026 Blood Me. جميع الحقوق محفوظة',
+    },
+  },
+};
+
+// ── Icons ──────────────────────────────────────────────────────────────────
+const S = ({ size=16, fill='none', className='', children }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>{children}</svg>
+);
+const HeartIcon = ({ size=16, filled=false, className='' }) => <S size={size} fill={filled?'currentColor':'none'} className={className}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></S>;
+const MapPinIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></S>;
+const CalendarIcon = ({ size=16, className='' }) => <S size={size} className={className}><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></S>;
+const AwardIcon = ({ size=16, className='' }) => <S size={size} className={className}><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></S>;
+const UsersIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></S>;
+const UserIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></S>;
+const LogInIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></S>;
+const SearchIcon = ({ size=16, className='' }) => <S size={size} className={className}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></S>;
+const StarIcon = ({ size=16, className='' }) => <S size={size} fill="currentColor" className={className}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></S>;
+const ClockIcon = ({ size=16, className='' }) => <S size={size} className={className}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></S>;
+const PhoneIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.28h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.09-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></S>;
+const TrendingUpIcon = ({ size=16, className='' }) => <S size={size} className={className}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></S>;
+const DropletIcon = ({ size=16, filled=false, className='' }) => <S size={size} fill={filled?'currentColor':'none'} className={className}><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></S>;
+const LocateFixedIcon = ({ size=16, className='' }) => <S size={size} className={className}><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></S>;
+const CheckIcon = ({ size=16, className='' }) => <S size={size} className={className}><polyline points="20 6 9 17 4 12"/></S>;
+const TrophyIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 19.75 7 21 7 23"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 19.75 17 21 17 23"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></S>;
+const MenuIcon = ({ size=16, className='' }) => <S size={size} className={className}><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></S>;
+const XIcon = ({ size=16, className='' }) => <S size={size} className={className}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></S>;
+const MailIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></S>;
+const ShieldCheckIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></S>;
+const TargetIcon = ({ size=16, className='' }) => <S size={size} className={className}><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></S>;
+const LoaderIcon = ({ size=16, className='' }) => <S size={size} className={`spin ${className}`}><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></S>;
+const MoonIcon = ({ size=16, className='' }) => <S size={size} className={className}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></S>;
+const SunIcon = ({ size=16, className='' }) => <S size={size} className={className}><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></S>;
+
+// ── Toast ──────────────────────────────────────────────────────────────────
+const ToastCtx = React.createContext(null);
+function ToastProvider({ children }) {
+  const [toasts, setToasts] = useState([]);
+  const toast = useCallback((msg, type='info', desc='') => {
+    const id = Date.now();
+    setToasts(t => [...t, { id, msg, type, desc }]);
+    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3500);
+  }, []);
+  const colors = { success:'bg-emerald-600', error:'bg-red-600', info:'bg-blue-600', warning:'bg-amber-500' };
+  return (
+    <ToastCtx.Provider value={toast}>
+      {children}
+      <div className="fixed top-4 right-4 z-[200] flex flex-col gap-2 pointer-events-none">
+        {toasts.map(t => (
+          <div key={t.id} className={`toast-in ${colors[t.type]} text-white px-4 py-3 rounded-xl shadow-lg max-w-xs pointer-events-auto`}>
+            <div className="font-medium text-sm">{t.msg}</div>
+            {t.desc && <div className="text-xs mt-1 opacity-85">{t.desc}</div>}
+          </div>
+        ))}
+      </div>
+    </ToastCtx.Provider>
+  );
+}
+const useToast = () => React.useContext(ToastCtx);
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+const fmtDate = (iso, lang) => {
+  const locale = lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US';
+  return new Date(iso).toLocaleDateString(locale, { year:'numeric', month:'long', day:'numeric' });
+};
+
+// ── Data ───────────────────────────────────────────────────────────────────
+const CENTERS = [
+  { id:'1', name:'Central Blood Bank', nameAr:'بنك الدم المركزي', address:'123 Main Street', addressAr:'123 شارع الرئيسي', city:'New York', cityAr:'نيويورك', distance:2.3, rating:4.8, hours:'Mon–Sat: 8AM–6PM', hoursAr:'الإثنين–السبت: 8ص–6م', phone:'(555) 123-4567', bloodTypes:['O+','A+','B+','AB+','O-','A-','B-','AB-'], urgentNeeds:['O-','AB+'] },
+  { id:'2', name:'Community Health Center', nameAr:'مركز صحة المجتمع', address:'456 Oak Avenue', addressAr:'456 شارع أوك', city:'Brooklyn', cityAr:'بروكلين', distance:3.7, rating:4.6, hours:'Mon–Fri: 9AM–5PM', hoursAr:'الإثنين–الجمعة: 9ص–5م', phone:'(555) 234-5678', bloodTypes:['O+','A+','B+','AB+'], urgentNeeds:['O+'] },
+  { id:'3', name:'Memorial Hospital Blood Center', nameAr:'مركز دم المستشفى التذكاري', address:'789 Park Place', addressAr:'789 بلاس بارك', city:'Queens', cityAr:'كوينز', distance:4.2, rating:4.9, hours:'Mon–Sun: 7AM–9PM', hoursAr:'يومياً: 7ص–9م', phone:'(555) 345-6789', bloodTypes:['O+','A+','B+','AB+','O-','A-','B-','AB-'], urgentNeeds:['O-','B-'] },
+  { id:'4', name:'City Medical Donation Center', nameAr:'مركز التبرع الطبي بالمدينة', address:'321 Broadway', addressAr:'321 برودواي', city:'Manhattan', cityAr:'مانهاتن', distance:5.1, rating:4.7, hours:'Mon–Sat: 8AM–7PM', hoursAr:'الإثنين–السبت: 8ص–7م', phone:'(555) 456-7890', bloodTypes:['O+','A+','AB+'], urgentNeeds:[] },
+  { id:'5', name:'Riverside Blood Services', nameAr:'خدمات دم ريفرسايد', address:'654 River Road', addressAr:'654 طريق النهر', city:'Bronx', cityAr:'برونكس', distance:6.8, rating:4.5, hours:'Tue–Sat: 9AM–6PM', hoursAr:'الثلاثاء–السبت: 9ص–6م', phone:'(555) 567-8901', bloodTypes:['O+','A+','B+','AB+','O-'], urgentNeeds:['AB+'] },
+  { id:'6', name:'Healthcare Plus Blood Bank', nameAr:'بنك دم هيلثكير بلس', address:'987 Madison Ave', addressAr:'987 شارع ماديسون', city:'Manhattan', cityAr:'مانهاتن', distance:7.5, rating:4.8, hours:'Mon–Fri: 8AM–8PM', hoursAr:'الإثنين–الجمعة: 8ص–8م', phone:'(555) 678-9012', bloodTypes:['O+','A+','B+','AB+','O-','A-','B-','AB-'], urgentNeeds:['A-'] },
+];
+const DONORS = [
+  { id:'d1', name:'Bader Eddine Ahriz', bloodGroup:'O-', city:'New York', cityAr:'نيويورك', distanceKm:2.4, lastDonation:'2025-11-20', available:true, phone:'+1 555-2012' },
+  { id:'d2', name:'Ayoub Ait Ihia', bloodGroup:'A-', city:'New York', cityAr:'نيويورك', distanceKm:4.1, lastDonation:'2025-10-02', available:false, phone:'+1 555-4310' },
+  { id:'d3', name:'Bilal Oummi', bloodGroup:'B+', city:'Brooklyn', cityAr:'بروكلين', distanceKm:6.7, lastDonation:'2025-12-15', available:true, phone:'+1 555-9281' },
+  { id:'d4', name:'Moaad Lahssini', bloodGroup:'AB-', city:'Queens', cityAr:'كوينز', distanceKm:8.3, lastDonation:'2025-09-12', available:true, phone:'+1 555-6432' },
+  { id:'d5', name:'Aisha Khan', bloodGroup:'O-', city:'Newark', cityAr:'نيوارك', distanceKm:14.2, lastDonation:'2025-08-20', available:false, phone:'+1 555-7773' },
+];
+const DEFAULT_USER = {
+  name:'Bader Eddien', bloodType:'O+', totalDonations:8, points:850, level:3, streak:15,
+  nextDonation:'2026-06-15',
+  donations:[
+    { id:'1', date:'2025-12-10', center:'Central Blood Bank', centerAr:'بنك الدم المركزي', type:'Whole Blood', typeAr:'دم كامل' },
+    { id:'2', date:'2025-10-05', center:'Memorial Hospital Blood Center', centerAr:'مركز دم المستشفى التذكاري', type:'Whole Blood', typeAr:'دم كامل' },
+    { id:'3', date:'2025-08-20', center:'Community Health Center', centerAr:'مركز صحة المجتمع', type:'Platelets', typeAr:'صفائح دموية' },
+    { id:'4', date:'2025-06-15', center:'Central Blood Bank', centerAr:'بنك الدم المركزي', type:'Whole Blood', typeAr:'دم كامل' },
+    { id:'5', date:'2025-04-10', center:'Healthcare Plus Blood Bank', centerAr:'بنك دم هيلثكير بلس', type:'Whole Blood', typeAr:'دم كامل' },
+  ],
+  upcomingAppointments:[{ id:'1', date:'2026-05-15', time:'10:00 AM', center:'Central Blood Bank', centerAr:'بنك الدم المركزي' }],
+};
+
+// ── Language Context ───────────────────────────────────────────────────────
+const LangCtx = React.createContext('en');
+const useLang = () => React.useContext(LangCtx);
+const useT = () => { const lang = useLang(); return T[lang]; };
+
+// ── Dark Toggle ───────────────────────────────────────────────────────────
+function DarkToggle({ dark, setDark }) {
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('bm_dark', next ? '1' : '0');
+  };
+  return (
+    <button onClick={toggle}
+      className="w-9 h-9 flex items-center justify-center rounded-full border border-gray-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-all"
+      title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+      {dark ? <SunIcon size={17}/> : <MoonIcon size={17}/>}
+    </button>
+  );
+}
+
+// ── Lang Toggle ────────────────────────────────────────────────────────────
+function LangToggle({ lang, setLang }) {
+  const toggle = () => {
+    const next = lang === 'en' ? 'ar' : 'en';
+    setLang(next);
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+    document.body.className = `lang-${next}`;
+    localStorage.setItem('bm_lang', next);
+  };
+  return (
+    <button onClick={toggle}
+      className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-red-50 to-pink-50 border border-red-200 rounded-full text-sm font-medium text-red-700 hover:shadow-sm hover:border-red-300 transition-all">
+      <span>{lang === 'en' ? '🌐 عربي' : '🌐 English'}</span>
+    </button>
+  );
+}
+
+// ── Header ─────────────────────────────────────────────────────────────────
+function Header({ view, onNav, points, lang, setLang, dark, setDark }) {
+  const [open, setOpen] = useState(false);
+  const t = useT();
+  const nav = [
+    { id:'home', label:t.nav.home, Icon:HeartIcon },
+    { id:'centers', label:t.nav.centers, Icon:CalendarIcon },
+    { id:'donors', label:t.nav.donors, Icon:UsersIcon },
+    { id:'dashboard', label:t.nav.dashboard, Icon:UserIcon },
+    { id:'achievements', label:t.nav.achievements, Icon:AwardIcon },
+    { id:'auth', label:t.nav.login, Icon:LogInIcon },
+  ];
+  return (
+    <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16 gap-2">
+          <button onClick={() => onNav('home')} className="flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0">
+            <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-full flex items-center justify-center">
+              <HeartIcon size={20} filled className="text-white"/>
+            </div>
+            <span className="text-xl font-medium text-gray-900">{t.appName}</span>
+          </button>
+          <nav className="hidden lg:flex items-center gap-0.5 flex-1 justify-center">
+            {nav.map(({ id, label, Icon }) => (
+              <button key={id} onClick={() => onNav(id)}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm transition-colors whitespace-nowrap ${view===id ? 'bg-red-50 text-red-600 font-medium' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}`}>
+                <Icon size={15}/>{label}
+              </button>
+            ))}
+          </nav>
+          <div className="hidden md:flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 rounded-full">
+              <AwardIcon size={14} className="text-amber-600"/>
+              <span className="text-sm font-medium text-amber-900">{points} {t.pts}</span>
+            </div>
+            <LangToggle lang={lang} setLang={setLang}/>
+            <DarkToggle dark={dark} setDark={setDark}/>
+          </div>
+          <button onClick={() => setOpen(!open)} className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+            {open ? <XIcon size={22}/> : <MenuIcon size={22}/>}
+          </button>
+        </div>
+        {open && (
+          <nav className="lg:hidden py-3 border-t border-gray-200 slide-down">
+            {nav.map(({ id, label, Icon }) => (
+              <button key={id} onClick={() => { onNav(id); setOpen(false); }}
+                className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-colors ${view===id ? 'bg-red-50 text-red-600' : 'text-gray-600 hover:bg-gray-50'}`}>
+                <Icon size={16}/>{label}
+              </button>
+            ))}
+            <div className="mx-4 mt-2 px-4 py-2 bg-amber-50 border border-amber-200 rounded-lg flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2"><AwardIcon size={14} className="text-amber-600"/><span className="text-sm font-medium text-amber-900">{points} {t.pts}</span></div>
+              <div className="flex items-center gap-2"><LangToggle lang={lang} setLang={setLang}/><DarkToggle dark={dark} setDark={setDark}/></div>
+            </div>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
+
+// ── Hero ───────────────────────────────────────────────────────────────────
+function Hero({ onNav }) {
+  const t = useT();
+  const statVals = ['50,000+','200+','1,000+','25,000+'];
+  const Icons = [HeartIcon, MapPinIcon, CalendarIcon, AwardIcon];
+  return (
+    <div className="fade-in relative bg-gradient-to-br from-red-50 via-pink-50 to-white overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-red-100 rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/2"/>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-pink-100 rounded-full blur-3xl opacity-30 translate-y-1/2 -translate-x-1/2"/>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-red-200 shadow-sm">
+              <HeartIcon size={14} filled className="text-red-500"/>
+              <span className="text-sm text-gray-700">{t.hero.badge}</span>
+            </div>
+            <h1 className="text-4xl lg:text-6xl font-medium text-gray-900 leading-tight">
+              {t.hero.h1a}{' '}
+              <span className="bg-gradient-to-r from-red-600 to-pink-600 bg-clip-text text-transparent">{t.hero.h1b}</span>
+            </h1>
+            <p className="text-lg text-gray-600 leading-relaxed">{t.hero.p}</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <button onClick={() => onNav('centers')} className="px-8 py-4 bg-gradient-to-r from-red-600 to-pink-600 text-white rounded-xl font-medium hover:shadow-lg hover:shadow-red-500/25 transition-all hover:-translate-y-0.5">{t.hero.btnCenters}</button>
+              <button onClick={() => onNav('donors')} className="px-8 py-4 bg-emerald-600 text-white rounded-xl font-medium hover:shadow-lg hover:shadow-emerald-500/25 transition-all hover:-translate-y-0.5">{t.hero.btnDonors}</button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4">
+              {t.hero.stats.map((label, i) => {
+                const Icon = Icons[i];
+                return (
+                  <div key={i} className="space-y-1">
+                    <Icon size={18} className="text-red-500"/>
+                    <div className="text-2xl font-semibold text-gray-900">{statVals[i]}</div>
+                    <div className="text-sm text-gray-500">{label}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <div className="relative">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+              <img src={window.__resources && window.__resources.heroImg ? window.__resources.heroImg : 'https://images.unsplash.com/photo-1615461066159-fea0960485d5?w=900&auto=format&fit=crop&q=80'} alt="Blood donation" className="w-full h-full object-cover"/>
+            </div>
+            <div className="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-lg p-5 border border-gray-100">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center">
+                  <HeartIcon size={22} filled className="text-white"/>
+                </div>
+                <div>
+                  <div className="text-xl font-semibold text-gray-900">{t.hero.floatTitle}</div>
+                  <div className="text-sm text-gray-500">{t.hero.floatSub}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="bg-white border-t border-gray-100 py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-3 gap-6">
+          {t.hero.banners.map((c, i) => {
+            const bg = ['from-red-500 to-pink-600','from-emerald-500 to-teal-600','from-blue-500 to-indigo-600'][i];
+            return (
+              <div key={i} className={`bg-gradient-to-br ${bg} rounded-xl p-6 text-white`}>
+                <div className="font-semibold text-lg mb-1">{c.label}</div>
+                <p className="text-sm opacity-90 leading-relaxed">{c.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Custom Select ──────────────────────────────────────────────────────────
+function CustomSelect({ value, onChange, options, placeholder, className='' }) {
+  const [open, setOpen] = useState(false);
+  const ref = React.useRef(null);
+  useEffect(() => {
+    const handler = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
+  const selected = options.find(o => o.value === value);
+  return (
+    <div ref={ref} className={`relative ${className}`}>
+      <button type="button" onClick={() => setOpen(o => !o)}
+        className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm text-start flex items-center justify-between gap-2 bg-white focus:outline-none focus:ring-2 focus:ring-red-400 transition-colors hover:border-gray-300">
+        <span className={selected ? 'text-gray-900' : 'text-gray-400'}>{selected ? selected.label : placeholder}</span>
+        <S size={14} className={`text-gray-400 shrink-0 transition-transform ${open?'rotate-180':''}`}><polyline points="6 9 12 15 18 9"/></S>
+      </button>
+      {open && (
+        <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden slide-down">
+          {options.map(o => (
+            <button key={o.value} type="button"
+              onClick={() => { onChange(o.value); setOpen(false); }}
+              className={`w-full px-4 py-2.5 text-sm text-start flex items-center gap-3 transition-colors hover:bg-red-50 hover:text-red-700 ${value===o.value ? 'bg-red-50 text-red-700 font-medium' : 'text-gray-700'}`}>
+              {value===o.value && <CheckIcon size={13} className="text-red-600 shrink-0"/>}
+              <span className={value===o.value?'':'ms-[21px]'}>{o.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Booking Modal ──────────────────────────────────────────────────────────
+function BookingModal({ center, onClose, onConfirm }) {
+  const t = useT();
+  const lang = useLang();
+  const [form, setForm] = useState({ date:'', time:'', fullName:'', bloodType:'', phone:'', email:'' });
+  if (!center) return null;
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  const minDate = tomorrow.toISOString().split('T')[0];
+  const times = ['08:00 AM','09:00 AM','10:00 AM','11:00 AM','12:00 PM','01:00 PM','02:00 PM','03:00 PM','04:00 PM','05:00 PM'];
+  const bts = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+  const btOptions = bts.map(b => ({ value: b, label: b }));
+  const upd = k => e => setForm(f => ({...f, [k]: e.target.value}));
+  const inp = "w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent text-sm";
+  const centerName = lang === 'ar' ? center.nameAr : center.name;
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={e => e.target===e.currentTarget && onClose()}>
+      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in">
+        <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-2xl">
+          <div>
+            <h2 className="text-xl font-semibold text-gray-900">{t.booking.title}</h2>
+            <p className="text-sm text-gray-500 mt-0.5">{centerName}</p>
+          </div>
+          <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-lg"><XIcon size={18} className="text-gray-500"/></button>
+        </div>
+        <form onSubmit={e => { e.preventDefault(); onConfirm({ centerId:center.id, centerName:center.name, ...form }); onClose(); }} className="p-6 space-y-6">
+          <div className="space-y-3">
+            <h3 className="text-base font-medium text-gray-900 flex items-center gap-2"><UserIcon size={16} className="text-red-500"/>{t.booking.personalInfo}</h3>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div><label className="block text-sm text-gray-600 mb-1.5">{t.booking.fullName} *</label><input required className={inp} placeholder="John Doe" value={form.fullName} onChange={upd('fullName')}/></div>
+              <div><label className="block text-sm text-gray-600 mb-1.5">{t.booking.bloodType} *</label>
+                <CustomSelect
+                  value={form.bloodType}
+                  onChange={v => setForm(f => ({...f, bloodType: v}))}
+                  options={btOptions}
+                  placeholder={t.booking.selectBloodType}
+                />
+              </div>
+              <div><label className="block text-sm text-gray-600 mb-1.5">{t.booking.phone} *</label><input required type="tel" className={inp} placeholder="(555) 123-4567" value={form.phone} onChange={upd('phone')}/></div>
+              <div><label className="block text-sm text-gray-600 mb-1.5">{t.booking.email} *</label><input required type="email" className={inp} placeholder="you@example.com" value={form.email} onChange={upd('email')}/></div>
+            </div>
+          </div>
+          <div className="space-y-3">
+            <h3 className="text-base font-medium text-gray-900 flex items-center gap-2"><CalendarIcon size={16} className="text-red-500"/>{t.booking.appointmentDetails}</h3>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div><label className="block text-sm text-gray-600 mb-1.5">{t.booking.date} *</label><input required type="date" min={minDate} className={inp} value={form.date} onChange={upd('date')}/></div>
+              <div><label className="block text-sm text-gray-600 mb-1.5">{t.booking.time} *</label>
+                <CustomSelect
+                  value={form.time}
+                  onChange={v => setForm(f => ({...f, time: v}))}
+                  options={times.map(tm => ({ value: tm, label: tm }))}
+                  placeholder={t.booking.selectTime}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
+            <div className="font-medium text-blue-900 mb-2">{t.booking.beforeDonate}</div>
+            <ul className="space-y-1">{t.booking.tips.map((tip,i)=><li key={i}>• {tip}</li>)}</ul>
+          </div>
+          <div className="flex gap-4">
+            <button type="button" onClick={onClose} className="flex-1 px-6 py-3 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 text-sm font-medium">{t.booking.cancel}</button>
+            <button type="submit" className="flex-1 px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 text-white rounded-lg hover:shadow-lg hover:shadow-red-500/25 text-sm font-medium">{t.booking.confirm}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+// ── Donation Centers ───────────────────────────────────────────────────────
+function DonationCenters({ onBook }) {
+  const t = useT();
+  const lang = useLang();
+  const [q, setQ] = useState('');
+  const [city, setCity] = useState('all');
+  const cities = ['all', ...Array.from(new Set(CENTERS.map(c => lang==='ar' ? c.cityAr : c.city)))];
+  const filtered = CENTERS.filter(c => {
+    const name = lang==='ar' ? c.nameAr : c.name;
+    const cityVal = lang==='ar' ? c.cityAr : c.city;
+    const addr = lang==='ar' ? c.addressAr : c.address;
+    const matchQ = (name+cityVal+addr).toLowerCase().includes(q.toLowerCase());
+    const matchCity = city==='all' || cityVal===city;
+    return matchQ && matchCity;
+  });
+  return (
+    <div className="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div><h2 className="text-3xl font-medium text-gray-900">{t.centers.title}</h2><p className="text-gray-500 mt-1">{t.centers.sub}</p></div>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex-1 relative">
+          <SearchIcon size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400"/>
+          <input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.centers.searchPlaceholder} className="w-full ps-9 pe-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent"/>
+        </div>
+        <select value={city} onChange={e=>setCity(e.target.value)} className="px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400 bg-white">
+          {cities.map(c=><option key={c} value={c}>{c==='all'?t.centers.allCities:c}</option>)}
+        </select>
+      </div>
+      <div className="text-sm text-gray-500">{t.centers.showing(filtered.length)}</div>
+      <div className="grid md:grid-cols-2 gap-6">
+        {filtered.map(center => {
+          const name = lang==='ar' ? center.nameAr : center.name;
+          const addr = lang==='ar' ? center.addressAr : center.address;
+          const cityName = lang==='ar' ? center.cityAr : center.city;
+          const hours = lang==='ar' ? center.hoursAr : center.hours;
+          return (
+            <div key={center.id} className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg hover:border-gray-300 transition-all space-y-4">
+              <div className="flex items-start justify-between gap-4">
+                <div><h3 className="text-lg font-medium text-gray-900">{name}</h3><div className="flex items-center gap-1 mt-1"><StarIcon size={13} className="text-yellow-400"/><span className="text-sm text-gray-500">{center.rating}</span></div></div>
+                <span className="px-3 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium shrink-0">{center.distance} {t.centers.mi}</span>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2 text-sm text-gray-600"><MapPinIcon size={14} className="mt-0.5 shrink-0"/><span>{addr}، {cityName}</span></div>
+                <div className="flex items-center gap-2 text-sm text-gray-600"><ClockIcon size={14} className="shrink-0"/><span>{hours}</span></div>
+                <div className="flex items-center gap-2 text-sm text-gray-600"><PhoneIcon size={14} className="shrink-0"/><span>{center.phone}</span></div>
+              </div>
+              <div>
+                <div className="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wide">{t.centers.accepting}</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {center.bloodTypes.map(bt=>(
+                    <span key={bt} className={`px-2 py-1 rounded text-xs font-medium ${center.urgentNeeds.includes(bt)?'bg-red-100 text-red-700 border border-red-200':'bg-gray-100 text-gray-600'}`}>
+                      {bt}{center.urgentNeeds.includes(bt)&&' ⚡'}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              {center.urgentNeeds.length>0 && <div className="px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">{t.centers.urgentNeed} {center.urgentNeeds.join(', ')}</div>}
+              <button onClick={()=>onBook(center)} className="w-full py-3 bg-gradient-to-r from-red-600 to-pink-600 text-white rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-red-500/25 transition-all flex items-center justify-center gap-2">
+                <CalendarIcon size={15}/>{t.centers.bookBtn}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      {filtered.length===0 && <div className="text-center py-12 text-gray-400">{t.centers.noResults}</div>}
+    </div>
+  );
+}
+
+// ── Donor Registration Modal ──────────────────────────────────────────────
+function DonorRegisterModal({ onClose, onSuccess }) {
+  const t = useT();
+  const toast = useToast();
+  const [form, setForm] = useState({ name:'', phone:'', city:'', bloodGroup:'', available:true });
+  const [submitted, setSubmitted] = useState(false);
+  const bts = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+  const upd = k => e => setForm(f => ({...f, [k]: e.target.value}));
+  const inp = "w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent text-sm";
+  const handleSubmit = e => {
+    e.preventDefault();
+    if (!form.bloodGroup) { toast(t.donors.regBlood, 'error'); return; }
+    const newDonor = {
+      id: 'u'+Date.now(), name:form.name, bloodGroup:form.bloodGroup,
+      city:form.city, cityAr:form.city,
+      distanceKm:+(Math.random()*5+1).toFixed(1),
+      lastDonation:new Date().toISOString().split('T')[0],
+      available:form.available, phone:form.phone, isNew:true,
+    };
+    const existing = JSON.parse(localStorage.getItem('bm_donors')||'[]');
+    localStorage.setItem('bm_donors', JSON.stringify([...existing, newDonor]));
+    setSubmitted(true);
+    toast(t.donors.regSuccess,'success',t.donors.regSuccessDesc);
+    setTimeout(()=>{ onSuccess(newDonor); onClose(); }, 1800);
+  };
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl fade-in overflow-hidden">
+        <div className="bg-gradient-to-br from-emerald-500 to-teal-600 px-6 py-6 text-white relative">
+          <button onClick={onClose} className="absolute top-4 end-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"><XIcon size={16}/></button>
+          <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-3"><DropletIcon size={28} filled className="text-white"/></div>
+          <h2 className="text-2xl font-bold">{t.donors.registerTitle}</h2>
+          <p className="text-emerald-100 text-sm mt-1">{t.donors.registerSub}</p>
+        </div>
+        {submitted ? (
+          <div className="p-8 text-center space-y-3">
+            <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto"><CheckIcon size={32} className="text-emerald-600"/></div>
+            <div className="text-xl font-semibold text-gray-900">{t.donors.regSuccess}</div>
+            <p className="text-sm text-gray-500">{t.donors.regSuccessDesc}</p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="p-6 space-y-5">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.donors.regName} *</label><input required className={inp} placeholder="Bader Eddine..." value={form.name} onChange={upd('name')}/></div>
+              <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.donors.regPhone} *</label><input required type="tel" className={inp} placeholder="+212 6XX XXX XXX" value={form.phone} onChange={upd('phone')}/></div>
+              <div className="sm:col-span-2"><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.donors.regCity} *</label><input required className={inp} placeholder={t.donors.regCityPlaceholder} value={form.city} onChange={upd('city')}/></div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.donors.regBlood} *</label>
+              <div className="grid grid-cols-4 gap-2">
+                {bts.map(b=>(
+                  <button key={b} type="button" onClick={()=>setForm(f=>({...f,bloodGroup:b}))}
+                    className={`py-2.5 rounded-xl text-sm font-bold border-2 transition-all ${form.bloodGroup===b?'bg-gradient-to-br from-emerald-500 to-teal-600 text-white border-transparent shadow-md scale-105':'bg-white text-gray-600 border-gray-200 hover:border-emerald-400 hover:text-emerald-600 hover:scale-105'}`}>
+                    {b}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <label className="flex items-center gap-3 cursor-pointer p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+              <div className="relative shrink-0">
+                <input type="checkbox" className="sr-only" checked={form.available} onChange={e=>setForm(f=>({...f,available:e.target.checked}))}/>
+                <div className={`w-11 h-6 rounded-full transition-colors ${form.available?'bg-emerald-500':'bg-gray-300'}`}/>
+                <div className="absolute top-0.5 start-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform" style={{transform: form.available ? (document.documentElement.dir==='rtl' ? 'translateX(-20px)' : 'translateX(20px)') : 'translateX(0)'}}/>
+              </div>
+              <span className="text-sm font-medium text-gray-700">{t.donors.regAvail}</span>
+            </label>
+            <button type="submit" className="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+              <DropletIcon size={16} filled className="text-white"/>{t.donors.regSubmit}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── Find Donors ────────────────────────────────────────────────────────────
+function FindDonors({ onGoToCenters }) {
+  const toast = useToast();
+  const t = useT();
+  const lang = useLang();
+  const [q, setQ] = useState('');
+  const [bg, setBg] = useState('');
+  const [onlyAvail, setOnlyAvail] = useState(true);
+  const [maxKm, setMaxKm] = useState(10);
+  const [useLoc, setUseLoc] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
+  const [extraDonors, setExtraDonors] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('bm_donors') || '[]'); } catch { return []; }
+  });
+  const bgs = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+  const handleLoc = () => {
+    if (!useLoc) {
+      navigator.geolocation?.getCurrentPosition(
+        () => { setUseLoc(true); toast(t.donors.locationSuccess,'success',t.donors.locationSuccessDesc); },
+        () => toast(t.donors.locationError,'error')
+      );
+    } else setUseLoc(false);
+  };
+  const allDonors = [...DONORS, ...extraDonors];
+  const filtered = allDonors.filter(d => {
+    if (onlyAvail && !d.available) return false;
+    if (bg && d.bloodGroup!==bg) return false;
+    const cityVal = lang==='ar' ? d.cityAr : d.city;
+    if (q && !cityVal.toLowerCase().includes(q.toLowerCase()) && !d.name.toLowerCase().includes(q.toLowerCase())) return false;
+    if (useLoc && d.distanceKm > maxKm) return false;
+    return true;
+  });
+  return (
+    <div className="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div>
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white rounded-full border border-emerald-200 shadow-sm mb-4"><UsersIcon size={14} className="text-emerald-600"/><span className="text-sm text-gray-700">{t.donors.badge}</span></div>
+        <h2 className="text-3xl font-medium text-gray-900">{t.donors.title}</h2>
+        <p className="text-gray-500 mt-1">{t.donors.sub}</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button onClick={onGoToCenters} className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 hover:bg-gray-50"><MapPinIcon size={14}/>{t.donors.goToCenters}</button>
+          <button onClick={() => setShowRegister(true)} className="inline-flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-emerald-500/25 transition-all"><DropletIcon size={14} filled className="text-white"/>{t.donors.registerBtn}</button>
+        </div>
+      </div>
+      <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+        <div className="grid md:grid-cols-4 gap-4">
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.donors.cityLabel}</label>
+            <div className="flex gap-2">
+              <div className="flex-1 relative"><SearchIcon size={14} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.donors.cityPlaceholder} className="w-full ps-9 pe-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-200 focus:border-emerald-400 outline-none"/></div>
+              <button onClick={handleLoc} className={`px-4 py-2.5 rounded-lg border text-sm flex items-center gap-1.5 ${useLoc?'bg-emerald-600 text-white border-emerald-600':'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'}`}><LocateFixedIcon size={14}/><span className="hidden sm:inline">{useLoc?t.donors.nearMe:t.donors.myLocation}</span></button>
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.donors.bloodGroupLabel}</label>
+            <select value={bg} onChange={e=>setBg(e.target.value)} className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-200 outline-none bg-white">
+              <option value="">{t.donors.anyBlood}</option>{bgs.map(g=><option key={g}>{g}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.donors.distanceLabel(maxKm)}</label>
+            <input type="range" min={1} max={30} value={maxKm} onChange={e=>setMaxKm(+e.target.value)} className="w-full mt-2"/>
+          </div>
+        </div>
+        <div className="mt-4 flex items-center gap-4">
+          <label className="inline-flex items-center gap-2 cursor-pointer text-sm text-gray-700"><input type="checkbox" checked={onlyAvail} onChange={e=>setOnlyAvail(e.target.checked)} className="rounded"/>{t.donors.onlyAvailable}</label>
+          <button onClick={()=>{setQ('');setBg('');setOnlyAvail(true);setUseLoc(false);setMaxKm(10);}} className="ms-auto px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200">{t.donors.reset}</button>
+        </div>
+      </div>
+      {showRegister && <DonorRegisterModal onClose={() => setShowRegister(false)} onSuccess={d => setExtraDonors(prev => [...prev, d])}/>}
+      <div>
+        <h3 className="text-lg font-medium text-gray-900 mb-4">{t.donors.found(filtered.length)}</h3>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filtered.map(d => {
+            const cityVal = lang==='ar' ? d.cityAr : d.city;
+            return (
+              <div key={d.id} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-full flex items-center justify-center shrink-0"><DropletIcon size={18} filled className="text-white"/></div>
+                  <div><div className="font-medium text-gray-900 text-sm">{d.name}</div><div className="text-xs text-gray-500 mt-0.5">{d.bloodGroup} · {cityVal} · {d.distanceKm} km</div></div>
+                </div>
+                <div className="mt-3 flex items-center gap-2">
+                  {d.available ? <span className="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">{t.donors.available}</span> : <span className="px-2 py-0.5 text-xs rounded-full bg-gray-50 text-gray-500 border border-gray-200">{t.donors.unavailable}</span>}
+                  <span className="text-xs text-gray-400">{t.donors.lastDonation} {new Date(d.lastDonation).toLocaleDateString()}</span>
+                </div>
+                <div className="mt-4 flex gap-2">
+                  <button onClick={()=>toast(t.donors.toastRequest(d.name),'info',t.donors.toastRequestDesc(d.name))} className="flex-1 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-emerald-500/25">{t.donors.requestBtn}</button>
+                  <a href={`tel:${d.phone.replace(/\s/g,'')}`} className="px-3 py-2 bg-white text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50 flex items-center justify-center"><PhoneIcon size={14}/></a>
+                </div>
+              </div>
+            );
+          })}
+          {filtered.length===0 && <div className="col-span-full text-center py-12 text-gray-400">{t.donors.noResults}<br/><button onClick={onGoToCenters} className="mt-4 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm">{t.donors.goToCenters}</button></div>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Dashboard ──────────────────────────────────────────────────────────────
+function Dashboard({ userData, onViewAchievements }) {
+  const t = useT();
+  const lang = useLang();
+  const pPct = ((userData.points % 1000) / 1000) * 100;
+  const pLeft = 1000 - (userData.points % 1000);
+  const badges = t.dashboard.badgeNames;
+  return (
+    <div className="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div><h2 className="text-3xl font-medium text-gray-900">{t.dashboard.welcome}</h2><p className="text-gray-500 mt-1">{t.dashboard.sub}</p></div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="bg-gradient-to-br from-red-500 to-pink-600 rounded-xl p-6 text-white">
+          <div className="flex items-center justify-between mb-4"><HeartIcon size={28} filled className="text-white"/><div className="text-right"><div className="text-3xl font-semibold">{userData.totalDonations}</div><div className="text-sm opacity-90">{t.dashboard.donations}</div></div></div>
+          <div className="text-sm opacity-90">{t.dashboard.livesImpact(userData.totalDonations*3)}</div>
+        </div>
+        <div className="bg-white border border-gray-200 rounded-xl p-6">
+          <div className="flex items-center justify-between mb-4"><AwardIcon size={28} className="text-amber-500"/><div className="text-right"><div className="text-3xl font-semibold text-gray-900">{userData.points}</div><div className="text-sm text-gray-500">{t.dashboard.points}</div></div></div>
+          <div className="text-sm text-gray-500 mb-2">{t.dashboard.level} {userData.level}</div>
+          <div className="h-2 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-gradient-to-r from-amber-400 to-yellow-500" style={{width:`${pPct}%`}}/></div>
+          <div className="text-xs text-gray-400 mt-1">{t.dashboard.ptsToNext(pLeft)}</div>
+        </div>
+        <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-xl p-6 text-white">
+          <div className="flex items-center justify-between mb-4"><TrendingUpIcon size={28}/><div className="text-right"><div className="text-3xl font-semibold">{userData.streak}</div><div className="text-sm opacity-90">{t.dashboard.dayStreak}</div></div></div>
+          <div className="text-sm opacity-90">{userData.streak>0?t.dashboard.keepUp:t.dashboard.startStreak}</div>
+        </div>
+        <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl p-6 text-white">
+          <div className="flex items-center justify-between mb-4"><DropletIcon size={28} filled className="text-white"/><div className="text-right"><div className="text-3xl font-semibold">{userData.bloodType}</div><div className="text-sm opacity-90">{t.dashboard.bloodType}</div></div></div>
+          <div className="text-sm opacity-90">{t.dashboard.universalDonor}</div>
+        </div>
+      </div>
+      <div className="grid lg:grid-cols-2 gap-6">
+        <div className="bg-white border border-gray-200 rounded-xl p-6">
+          <h3 className="text-lg font-medium text-gray-900 flex items-center gap-2 mb-5"><CalendarIcon size={17} className="text-red-500"/>{t.dashboard.upcomingTitle}</h3>
+          {userData.upcomingAppointments.length>0 ? (
+            <div className="space-y-3">{userData.upcomingAppointments.map(a=>{
+              const cn = lang==='ar' ? a.centerAr : a.center;
+              return (
+                <div key={a.id} className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+                  <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center shrink-0"><CalendarIcon size={18} className="text-red-600"/></div>
+                  <div><div className="font-medium text-gray-900 text-sm">{cn}</div><div className="text-xs text-gray-500 mt-1">{fmtDate(a.date, lang)} {t.dashboard.at} {a.time}</div></div>
+                </div>
+              );
+            })}</div>
+          ) : (
+            <div className="text-center py-8"><ClockIcon size={40} className="text-gray-200 mx-auto mb-3"/><p className="text-gray-400 text-sm">{t.dashboard.noUpcoming}</p></div>
+          )}
+        </div>
+        <div className="bg-white border border-gray-200 rounded-xl p-6">
+          <h3 className="text-lg font-medium text-gray-900 flex items-center gap-2 mb-5"><HeartIcon size={17} className="text-red-500"/>{t.dashboard.recentTitle}</h3>
+          <div className="space-y-3">{userData.donations.slice(0,5).map(d=>{
+            const cn = lang==='ar' ? d.centerAr : d.center;
+            const tp = lang==='ar' ? d.typeAr : d.type;
+            return (
+              <div key={d.id} className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+                <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center shrink-0"><HeartIcon size={18} filled className="text-green-600"/></div>
+                <div className="flex-1 min-w-0"><div className="font-medium text-gray-900 text-sm truncate">{cn}</div><div className="text-xs text-gray-500 mt-1">{fmtDate(d.date, lang)} · {tp}</div></div>
+                <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium shrink-0">{t.dashboard.ptsSuffix}</span>
+              </div>
+            );
+          })}</div>
+        </div>
+      </div>
+      <div className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6">
+        <div className="flex items-center justify-between mb-5">
+          <div><h3 className="text-lg font-medium text-gray-900 flex items-center gap-2"><AwardIcon size={17} className="text-purple-600"/>{t.dashboard.achievTitle}</h3><p className="text-sm text-gray-500 mt-1">{t.dashboard.achievSub}</p></div>
+          <button onClick={onViewAchievements} className="px-4 py-2 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700 shrink-0">{t.dashboard.viewAll}</button>
+        </div>
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+          {[
+            {icon:'🎯',unlocked:userData.totalDonations>=1},
+            {icon:'⭐',unlocked:userData.totalDonations>=5},
+            {icon:'🔥',unlocked:userData.streak>=7},
+            {icon:'💎',unlocked:userData.totalDonations>=10},
+            {icon:'👑',unlocked:userData.totalDonations>=20},
+            {icon:'🏆',unlocked:userData.totalDonations>=50},
+          ].map((b,i)=>(
+            <div key={i} className={`aspect-square rounded-xl flex flex-col items-center justify-center gap-1 ${b.unlocked?'bg-white border-2 border-purple-300 shadow-sm':'bg-gray-100 border border-gray-200 opacity-50'}`}>
+              <div className="text-2xl">{b.unlocked?b.icon:'🔒'}</div>
+              <div className="text-xs text-center text-gray-600 px-1 leading-tight">{badges[i]}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      {userData.nextDonation && (
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 flex items-center gap-4">
+          <div className="w-11 h-11 bg-blue-600 rounded-full flex items-center justify-center shrink-0"><TargetIcon size={20} className="text-white"/></div>
+          <div><div className="font-medium text-gray-900">{t.dashboard.nextEligible}</div><div className="text-sm text-gray-500 mt-0.5">{t.dashboard.nextEligibleSub(fmtDate(userData.nextDonation, lang))}</div></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Achievements ───────────────────────────────────────────────────────────
+function Achievements({ userData }) {
+  const t = useT();
+  const items = t.achievements.items;
+  const ach = [
+    {icon:'🎯',req:1,prog:userData.totalDonations,unlocked:userData.totalDonations>=1,pts:100,cat:'donations'},
+    {icon:'🤝',req:3,prog:userData.totalDonations,unlocked:userData.totalDonations>=3,pts:200,cat:'donations'},
+    {icon:'⭐',req:5,prog:userData.totalDonations,unlocked:userData.totalDonations>=5,pts:300,cat:'donations'},
+    {icon:'💎',req:10,prog:userData.totalDonations,unlocked:userData.totalDonations>=10,pts:500,cat:'donations'},
+    {icon:'👑',req:20,prog:userData.totalDonations,unlocked:userData.totalDonations>=20,pts:1000,cat:'donations'},
+    {icon:'🏆',req:50,prog:userData.totalDonations,unlocked:userData.totalDonations>=50,pts:2500,cat:'donations'},
+    {icon:'🔥',req:7,prog:userData.streak,unlocked:userData.streak>=7,pts:150,cat:'streak'},
+    {icon:'⚡',req:30,prog:userData.streak,unlocked:userData.streak>=30,pts:500,cat:'streak'},
+    {icon:'🌟',req:100,prog:userData.streak,unlocked:userData.streak>=100,pts:2000,cat:'streak'},
+    {icon:'💰',req:1000,prog:userData.points,unlocked:userData.points>=1000,pts:0,cat:'points'},
+    {icon:'💫',req:5000,prog:userData.points,unlocked:userData.points>=5000,pts:0,cat:'points'},
+    {icon:'🌅',req:1,prog:0,unlocked:false,pts:50,cat:'special'},
+    {icon:'🌍',req:3,prog:0,unlocked:false,pts:300,cat:'special'},
+  ].map((a,i) => ({ ...a, name:items[i].name, desc:items[i].desc }));
+
+  const catIds = ['donations','streak','points','special'];
+  const catIcons = [HeartIcon, TrendingUpIcon, AwardIcon, StarIcon];
+  const catColors = ['text-red-600','text-orange-600','text-amber-600','text-purple-600'];
+  const unlocked = ach.filter(a=>a.unlocked).length;
+  const pct = (unlocked/ach.length)*100;
+  return (
+    <div className="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div>
+        <h2 className="text-3xl font-medium text-gray-900">{t.achievements.title}</h2>
+        <p className="text-gray-500 mt-1">{t.achievements.sub}</p>
+        <div className="mt-4 bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6">
+          <div className="flex items-center justify-between mb-4"><div><div className="text-2xl font-semibold text-gray-900">{t.achievements.unlocked(unlocked,ach.length)}</div><div className="text-sm text-gray-500 mt-1">{t.achievements.complete(pct.toFixed(0))}</div></div><TrophyIcon size={40} className="text-purple-500"/></div>
+          <div className="h-3 bg-white rounded-full overflow-hidden"><div className="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-700" style={{width:`${pct}%`}}/></div>
+        </div>
+      </div>
+      {catIds.map((catId, ci) => {
+        const Icon = catIcons[ci];
+        const color = catColors[ci];
+        const catItems = ach.filter(a=>a.cat===catId);
+        const cu = catItems.filter(a=>a.unlocked).length;
+        return (
+          <div key={catId} className="space-y-4">
+            <div className="flex items-center justify-between"><h3 className="text-xl font-medium text-gray-900 flex items-center gap-2"><Icon size={20} className={color}/>{t.achievements.catNames[ci]}</h3><span className="text-sm text-gray-400">{cu}/{catItems.length}</span></div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {catItems.map((a,i) => {
+                const p = Math.min((a.prog/a.req)*100, 100);
+                return (
+                  <div key={i} className={`relative border rounded-xl p-5 transition-all ${a.unlocked?'bg-white border-gray-200 shadow-sm hover:shadow-md':'bg-gray-50 border-gray-200 opacity-70'}`}>
+                    {a.unlocked && <div className="absolute top-4 end-4 w-7 h-7 bg-green-500 rounded-full flex items-center justify-center"><CheckIcon size={14} className="text-white"/></div>}
+                    <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${a.unlocked?'bg-gray-50':'bg-gray-200'}`}><span className="text-2xl">{a.unlocked?a.icon:'🔒'}</span></div>
+                    <h4 className="font-medium text-gray-900 mb-1">{a.name}</h4>
+                    <p className="text-sm text-gray-500">{a.desc}</p>
+                    {!a.unlocked && <div className="mt-3 space-y-1.5"><div className="flex justify-between text-xs text-gray-500"><span>{t.achievements.progress}</span><span>{a.prog}/{a.req}</span></div><div className="h-1.5 bg-gray-200 rounded-full overflow-hidden"><div className="h-full bg-gradient-to-r from-blue-500 to-purple-500" style={{width:`${p}%`}}/></div></div>}
+                    {a.pts>0 && <div className={`mt-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${a.unlocked?'bg-green-100 text-green-700':'bg-gray-200 text-gray-500'}`}><AwardIcon size={11}/>+{a.pts}</div>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ── Auth ───────────────────────────────────────────────────────────────────
+function Auth({ onSuccess }) {
+  const toast = useToast();
+  const t = useT();
+  const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const sendLink = () => {
+    if (!email) { toast(t.auth.toastNoEmail,'error'); return; }
+    setLoading(true);
+    setTimeout(() => { setLoading(false); toast(t.auth.toastLinkSent,'success',t.auth.toastLinkDesc(email)); }, 1200);
+  };
+  const googleLogin = () => {
+    setLoading(true);
+    setTimeout(() => { setLoading(false); setLoggedIn(true); toast(t.auth.toastGoogleSuccess,'success'); setTimeout(onSuccess, 600); }, 1200);
+  };
+  return (
+    <div className="fade-in max-w-md mx-auto px-4 py-12">
+      <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm space-y-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-full flex items-center justify-center"><ShieldCheckIcon size={18} className="text-white"/></div>
+          <div><h2 className="text-xl font-semibold text-gray-900">{t.auth.title}</h2><p className="text-sm text-gray-500">{t.auth.sub}</p></div>
+        </div>
+        {loggedIn ? (
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-sm text-emerald-900 font-medium">{t.auth.signedIn}</div>
+        ) : (
+          <div className="space-y-3">
+            <label className="block text-sm text-gray-600">{t.auth.emailLabel}</label>
+            <div className="relative"><MailIcon size={14} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400"/><input type="email" value={email} onChange={e=>setEmail(e.target.value)} onKeyDown={e=>e.key==='Enter'&&sendLink()} placeholder={t.auth.emailPlaceholder} className="w-full ps-9 pe-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-200 focus:border-emerald-400 outline-none"/></div>
+            <button onClick={sendLink} disabled={loading} className="w-full py-2.5 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-emerald-500/25 flex items-center justify-center gap-2 disabled:opacity-60">
+              {loading?<LoaderIcon size={15}/>:<LogInIcon size={15}/>} {t.auth.sendLink}
+            </button>
+            <div className="flex items-center gap-2"><div className="flex-1 h-px bg-gray-200"/><span className="text-xs text-gray-400">or</span><div className="flex-1 h-px bg-gray-200"/></div>
+            <button onClick={googleLogin} disabled={loading} className="w-full py-2.5 bg-white text-gray-800 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50 flex items-center justify-center gap-2 disabled:opacity-60">
+              <svg viewBox="0 0 48 48" width="16" height="16"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 19 14 24 14c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.1 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.1 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.6 5C9.5 39.7 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+              {t.auth.googleBtn}
+            </button>
+          </div>
+        )}
+        <p className="text-xs text-gray-400 text-center">{t.auth.terms}</p>
+      </div>
+    </div>
+  );
+}
+
+// ── Footer ─────────────────────────────────────────────────────────────────
+function Footer({ onNav }) {
+  const t = useT();
+  return (
+    <footer className="bg-white border-t border-gray-200 mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid md:grid-cols-4 gap-8">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2"><div className="w-8 h-8 bg-gradient-to-br from-red-500 to-pink-600 rounded-full flex items-center justify-center"><HeartIcon size={14} filled className="text-white"/></div><span className="font-medium text-gray-900">{t.appName}</span></div>
+            <p className="text-sm text-gray-500">{t.footer.tagline}</p>
+          </div>
+          <div><h4 className="text-sm font-medium text-gray-900 mb-3">{t.footer.quickLinks}</h4><ul className="space-y-2 text-sm text-gray-500">{[['home'],['donors'],['dashboard'],['achievements']].map(([v])=><li key={v}><button onClick={()=>onNav(v)} className="hover:text-red-600 transition-colors">{t.footer.navLabels[v]}</button></li>)}</ul></div>
+          <div><h4 className="text-sm font-medium text-gray-900 mb-3">{t.footer.resources}</h4><ul className="space-y-2 text-sm text-gray-500">{t.footer.resourceItems.map(l=><li key={l}><a href="#" className="hover:text-red-600 transition-colors">{l}</a></li>)}</ul></div>
+          <div><h4 className="text-sm font-medium text-gray-900 mb-3">{t.footer.emergency}</h4><p className="text-sm text-gray-500 mb-3">{t.footer.emergencySub}</p><a href="tel:911" className="inline-block px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors">{t.footer.callBtn}</a></div>
+        </div>
+        <div className="border-t border-gray-200 mt-10 pt-8 text-center text-sm text-gray-400">{t.footer.copy}</div>
+      </div>
+    </footer>
+  );
+}
+
+// ── Tweaks Panel ───────────────────────────────────────────────────────────
+function TweaksPanel({ visible }) {
+  if (!visible) return null;
+  return (
+    <div className="fixed bottom-4 end-4 z-[300] w-56 bg-white border border-gray-200 rounded-2xl shadow-2xl p-4 fade-in">
+      <div className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-green-500"/>Tweaks</div>
+      <p className="text-xs text-gray-500">All navigation, booking, and filters are fully interactive. Use the 🌐 button to switch languages.</p>
+    </div>
+  );
+}
+
+// ── App ────────────────────────────────────────────────────────────────────
+function App() {
+  const [view, setView] = useState(() => localStorage.getItem('bm_view') || 'home');
+  const [center, setCenter] = useState(null);
+  const [tweaksVisible, setTweaksVisible] = useState(false);
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('bm_dark') === '1';
+    document.documentElement.classList.toggle('dark', saved);
+    return saved;
+  });
+  const [lang, setLang] = useState(() => {
+    const saved = localStorage.getItem('bm_lang') || 'en';
+    document.documentElement.lang = saved;
+    document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr';
+    document.body.className = `lang-${saved}`;
+    return saved;
+  });
+  const [userData, setUserData] = useState(() => {
+    try { const s = localStorage.getItem('bm_user'); return s ? JSON.parse(s) : DEFAULT_USER; } catch { return DEFAULT_USER; }
+  });
+
+  useEffect(() => { localStorage.setItem('bm_view', view); }, [view]);
+  useEffect(() => { localStorage.setItem('bm_user', JSON.stringify(userData)); }, [userData]);
+
+  useEffect(() => {
+    const h = e => {
+      if (e.data?.type === '__activate_edit_mode') setTweaksVisible(true);
+      if (e.data?.type === '__deactivate_edit_mode') setTweaksVisible(false);
+    };
+    window.addEventListener('message', h);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', h);
+  }, []);
+
+  const nav = v => { setView(v); window.scrollTo({ top:0, behavior:'smooth' }); };
+  useEffect(() => { window.__bmNav = nav; }, [nav]);
+  useEffect(() => { window.__bmNav = nav; }, []);
+  const confirmBooking = booking => {
+    const appt = { id:Date.now().toString(), date:booking.date, time:booking.time, center:booking.centerName, centerAr: CENTERS.find(c=>c.id===booking.centerId)?.nameAr || booking.centerName };
+    setUserData(u => ({ ...u, upcomingAppointments:[...u.upcomingAppointments, appt], points:u.points+50 }));
+    setCenter(null);
+  };
+
+  return (
+    <LangCtx.Provider value={lang}>
+      <ToastProvider>
+        <div className="min-h-screen bg-gray-50">
+          <Header view={view} onNav={nav} points={userData.points} lang={lang} setLang={setLang} dark={dark} setDark={setDark}/>
+          {view==='home' && <Hero onNav={nav}/>}
+          {view==='centers' && <DonationCenters onBook={setCenter}/>}
+          {view==='donors' && <FindDonors onGoToCenters={()=>nav('centers')}/>}
+          {view==='dashboard' && <Dashboard userData={userData} onViewAchievements={()=>nav('achievements')}/>}
+          {view==='achievements' && <Achievements userData={userData}/>}
+          {view==='auth' && <Auth onSuccess={()=>nav('dashboard')}/>}
+          <BookingModal center={center} onClose={()=>setCenter(null)} onConfirm={confirmBooking}/>
+          <Footer onNav={nav}/>
+          <TweaksPanel visible={tweaksVisible}/>
+        </div>
+      </ToastProvider>
+    </LangCtx.Provider>
+  );
+}
+
+const rootEl = document.getElementById('root');
+if (rootEl) ReactDOM.createRoot(rootEl).render(<App/>);
+</script>
+<template id="__bundler_thumbnail" data-bg-color="#f9fafb">
+  <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background -->
+    <rect width="400" height="300" fill="#f9fafb"/>
+    <!-- Red header bar -->
+    <rect width="400" height="48" fill="white" rx="0"/>
+    <!-- Logo circle -->
+    <circle cx="36" cy="24" r="14" fill="url(#rg)"/>
+    <path d="M36 18a6 6 0 0 0-4.24 10.24L36 32.5l4.24-4.26A6 6 0 0 0 36 18z" fill="white"/>
+    <!-- Nav dots -->
+    <rect x="70" y="20" width="40" height="8" rx="4" fill="#e5e7eb"/>
+    <rect x="118" y="20" width="40" height="8" rx="4" fill="#e5e7eb"/>
+    <rect x="166" y="20" width="40" height="8" rx="4" fill="#e5e7eb"/>
+    <!-- Hero gradient bg -->
+    <rect y="48" width="400" height="140" fill="url(#hg)"/>
+    <!-- Hero text lines -->
+    <rect x="24" y="68" width="160" height="14" rx="7" fill="#ef4444" opacity="0.8"/>
+    <rect x="24" y="90" width="130" height="10" rx="5" fill="#f87171" opacity="0.5"/>
+    <rect x="24" y="108" width="110" height="8" rx="4" fill="#fca5a5" opacity="0.4"/>
+    <!-- CTA buttons -->
+    <rect x="24" y="124" width="90" height="28" rx="8" fill="url(#rg)"/>
+    <rect x="122" y="124" width="80" height="28" rx="8" fill="#10b981"/>
+    <!-- Hero image placeholder -->
+    <rect x="220" y="60" width="156" height="116" rx="12" fill="#fecaca"/>
+    <circle cx="298" cy="118" r="28" fill="url(#rg)" opacity="0.7"/>
+    <path d="M298 108a10 10 0 0 0-7.07 17.07L298 132l7.07-6.93A10 10 0 0 0 298 108z" fill="white"/>
+    <!-- Stats bar -->
+    <rect y="188" width="400" height="50" fill="white"/>
+    <rect x="20" y="200" width="70" height="26" rx="8" fill="url(#rg)"/>
+    <rect x="110" y="200" width="70" height="26" rx="8" fill="#10b981"/>
+    <rect x="200" y="200" width="70" height="26" rx="8" fill="#3b82f6"/>
+    <rect x="290" y="200" width="70" height="26" rx="8" fill="#f59e0b"/>
+    <!-- Footer -->
+    <rect y="250" width="400" height="50" fill="#1e293b"/>
+    <circle cx="24" cy="275" r="10" fill="url(#rg)"/>
+    <rect x="40" y="270" width="60" height="8" rx="4" fill="#475569"/>
+    <defs>
+      <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ef4444"/>
+        <stop offset="100%" stop-color="#ec4899"/>
+      </linearGradient>
+      <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fef2f2"/>
+        <stop offset="100%" stop-color="#fdf2f8"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</template>
+</body>
+</html>
